@@ -1,0 +1,200 @@
+{
+ "scene": "Russian Building (GauU-Scene)",
+ "num_gaussians": 283314,
+ "frame": "metres, z-up, origin at scene centre (x, y)",
+ "up": [
+  0,
+  0,
+  1
+ ],
+ "frame_note": "World frame of the GauU-Scene evaluation cameras (identity model transform) translated by -frame_origin_world (no rotation, no scale). Splats (.spz) and meshes (.glb) store this frame as is; load both without any rotation and set camera.up to \"up\".",
+ "frame_origin_world": [
+  -36.0,
+  -349.0,
+  0.0
+ ],
+ "bounds": {
+  "min": [
+   -467.91,
+   -470.44,
+   -179.58
+  ],
+  "max": [
+   506.7,
+   483.23,
+   -3.2
+  ]
+ },
+ "default_variant": "w",
+ "default_count": "main",
+ "variants": {
+  "w": {
+   "label": "w/ captured images",
+   "rgb": {
+    "url": "static/scene/russian/ours_w_rgb.spz",
+    "bytes": 5181597
+   },
+   "mesh": {
+    "url": "static/scene/russian/ours_w_mesh.glb",
+    "bytes": 5768884,
+    "triangles": 2000000,
+    "compression": "KHR_draco_mesh_compression"
+   },
+   "metrics": {
+    "F1": "0.353",
+    "AbsRel": "0.0266",
+    "δ1.05": "0.866",
+    "PSNR": "20.53",
+    "#GS": "283K",
+    "Size": "15.9 MB",
+    "FPS": 91,
+    "GPU·h": "0.36"
+   },
+   "counts": [
+    {
+     "id": "main",
+     "num_gaussians": 283314,
+     "label": "0.28M",
+     "rgb": {
+      "url": "static/scene/russian/ours_w_rgb.spz",
+      "bytes": 5181597
+     },
+     "mesh": {
+      "url": "static/scene/russian/ours_w_mesh.glb",
+      "bytes": 5768884,
+      "triangles": 2000000,
+      "compression": "KHR_draco_mesh_compression"
+     }
+    }
+   ]
+  },
+  "wo": {
+   "label": "w/o captured images",
+   "rgb": {
+    "url": "static/scene/russian/ours_wo_rgb.spz",
+    "bytes": 5063845
+   },
+   "mesh": {
+    "url": "static/scene/russian/ours_wo_mesh.glb",
+    "bytes": 5731656,
+    "triangles": 1999999,
+    "compression": "KHR_draco_mesh_compression"
+   },
+   "metrics": {
+    "F1": "0.480",
+    "AbsRel": "0.0193",
+    "δ1.05": "0.903",
+    "PSNR": "15.75",
+    "#GS": "283K",
+    "Size": "15.9 MB",
+    "FPS": 162,
+    "GPU·h": "0.20"
+   },
+   "counts": [
+    {
+     "id": "main",
+     "num_gaussians": 283314,
+     "label": "0.28M",
+     "rgb": {
+      "url": "static/scene/russian/ours_wo_rgb.spz",
+      "bytes": 5063845
+     },
+     "mesh": {
+      "url": "static/scene/russian/ours_wo_mesh.glb",
+      "bytes": 5731656,
+      "triangles": 1999999,
+      "compression": "KHR_draco_mesh_compression"
+     }
+    }
+   ]
+  }
+ },
+ "metrics_label": "Supp. table",
+ "metrics_count": "main",
+ "metrics_source": "Per-scene table of the supplementary material (GauU-Scene, Russian Building), rows \"Ours, w/ captured images\" and \"Ours, w/o captured images\"",
+ "mesh_source": {
+  "w": "/home/puyuan/work/gauu_v2/SMBU/mesh/ours_gt_mesh_post.ply",
+  "wo": "/home/puyuan/work/gauu_v2/SMBU/mesh/ours_off_mesh_post.ply"
+ },
+ "presets": [
+  {
+   "name": "Overview",
+   "position": [
+    269.7,
+    -469.6,
+    220.8
+   ],
+   "target": [
+    0.2,
+    -2.8,
+    -146.6
+   ],
+   "fov_deg": 50
+  },
+  {
+   "name": "Close-up",
+   "position": [
+    -26.8,
+    126.7,
+    -5.1
+   ],
+   "target": [
+    -130.2,
+    89.1,
+    -88.3
+   ],
+   "fov_deg": 55
+  },
+  {
+   "name": "Close-up 2",
+   "position": [
+    243.2,
+    -33.6,
+    -44.4
+   ],
+   "target": [
+    139.9,
+    -71.2,
+    -108.0
+   ],
+   "fov_deg": 55
+  },
+  {
+   "name": "Paper view",
+   "view": "DJI_20231119115249_0090_Zenmuse-L1-mission",
+   "position": [
+    330.21,
+    331.182,
+    5.471
+   ],
+   "target": [
+    324.563,
+    179.818,
+    -156.941
+   ],
+   "fov_deg": 52.587
+  }
+ ],
+ "eval_views": {
+  "DJI_20231119115249_0090_Zenmuse-L1-mission": {
+   "position": [
+    330.21,
+    331.182,
+    5.471
+   ],
+   "target": [
+    324.563,
+    179.818,
+    -156.941
+   ],
+   "fov_deg": 52.587,
+   "aspect": 1.5
+  }
+ },
+ "cover": {
+  "url": "static/scene/russian/cover.webp",
+  "preset": "Overview",
+  "bytes": 150676,
+  "background": "#000000"
+ }
+}

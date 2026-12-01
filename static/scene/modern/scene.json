@@ -1,0 +1,200 @@
+{
+ "scene": "Modern Building (GauU-Scene)",
+ "num_gaussians": 942189,
+ "frame": "metres, z-up, origin at scene centre (x, y)",
+ "up": [
+  0,
+  0,
+  1
+ ],
+ "frame_note": "World frame of the GauU-Scene evaluation cameras (identity model transform) translated by -frame_origin_world (no rotation, no scale). Splats (.spz) and meshes (.glb) store this frame as is; load both without any rotation and set camera.up to \"up\".",
+ "frame_origin_world": [
+  -176.0,
+  -4.0,
+  0.0
+ ],
+ "bounds": {
+  "min": [
+   -479.4,
+   -471.94,
+   -183.69
+  ],
+  "max": [
+   461.98,
+   462.91,
+   -8.82
+  ]
+ },
+ "default_variant": "w",
+ "default_count": "main",
+ "variants": {
+  "w": {
+   "label": "w/ captured images",
+   "rgb": {
+    "url": "static/scene/modern/ours_w_rgb.spz",
+    "bytes": 17060218
+   },
+   "mesh": {
+    "url": "static/scene/modern/ours_w_mesh.glb",
+    "bytes": 5783300,
+    "triangles": 2000000,
+    "compression": "KHR_draco_mesh_compression"
+   },
+   "metrics": {
+    "F1": "0.413",
+    "AbsRel": "0.0354",
+    "δ1.05": "0.825",
+    "PSNR": "20.65",
+    "#GS": "942K",
+    "Size": "52.8 MB",
+    "FPS": 85,
+    "GPU·h": "0.40"
+   },
+   "counts": [
+    {
+     "id": "main",
+     "num_gaussians": 942189,
+     "label": "0.94M",
+     "rgb": {
+      "url": "static/scene/modern/ours_w_rgb.spz",
+      "bytes": 17060218
+     },
+     "mesh": {
+      "url": "static/scene/modern/ours_w_mesh.glb",
+      "bytes": 5783300,
+      "triangles": 2000000,
+      "compression": "KHR_draco_mesh_compression"
+     }
+    }
+   ]
+  },
+  "wo": {
+   "label": "w/o captured images",
+   "rgb": {
+    "url": "static/scene/modern/ours_wo_rgb.spz",
+    "bytes": 16677054
+   },
+   "mesh": {
+    "url": "static/scene/modern/ours_wo_mesh.glb",
+    "bytes": 6108764,
+    "triangles": 2000000,
+    "compression": "KHR_draco_mesh_compression"
+   },
+   "metrics": {
+    "F1": "0.476",
+    "AbsRel": "0.0271",
+    "δ1.05": "0.868",
+    "PSNR": "16.67",
+    "#GS": "942K",
+    "Size": "52.8 MB",
+    "FPS": 123,
+    "GPU·h": "0.26"
+   },
+   "counts": [
+    {
+     "id": "main",
+     "num_gaussians": 942189,
+     "label": "0.94M",
+     "rgb": {
+      "url": "static/scene/modern/ours_wo_rgb.spz",
+      "bytes": 16677054
+     },
+     "mesh": {
+      "url": "static/scene/modern/ours_wo_mesh.glb",
+      "bytes": 6108764,
+      "triangles": 2000000,
+      "compression": "KHR_draco_mesh_compression"
+     }
+    }
+   ]
+  }
+ },
+ "metrics_label": "Supp. table",
+ "metrics_count": "main",
+ "metrics_source": "Per-scene table of the supplementary material (GauU-Scene, Modern Building), rows \"Ours, w/ captured images\" and \"Ours, w/o captured images\"",
+ "mesh_source": {
+  "w": "/home/puyuan/work/gauu_v2/CUHK_UPPER/mesh/ours_gt_mesh_post.ply",
+  "wo": "/home/puyuan/work/gauu_v2/CUHK_UPPER/mesh/ours_off_mesh_post.ply"
+ },
+ "presets": [
+  {
+   "name": "Overview",
+   "position": [
+    258.6,
+    -448.3,
+    243.5
+   ],
+   "target": [
+    -2.0,
+    3.1,
+    -111.5
+   ],
+   "fov_deg": 50
+  },
+  {
+   "name": "Close-up",
+   "position": [
+    40.7,
+    257.9,
+    0.0
+   ],
+   "target": [
+    -62.6,
+    220.3,
+    -68.2
+   ],
+   "fov_deg": 55
+  },
+  {
+   "name": "Close-up 2",
+   "position": [
+    -134.1,
+    -0.7,
+    -6.6
+   ],
+   "target": [
+    -134.1,
+    109.3,
+    -71.5
+   ],
+   "fov_deg": 55
+  },
+  {
+   "name": "Paper view",
+   "view": "DJI_20231219114717_0061_Zenmuse-L1-mission",
+   "position": [
+    148.806,
+    145.885,
+    0.494
+   ],
+   "target": [
+    267.738,
+    191.587,
+    -121.841
+   ],
+   "fov_deg": 52.602
+  }
+ ],
+ "eval_views": {
+  "DJI_20231219114717_0061_Zenmuse-L1-mission": {
+   "position": [
+    148.806,
+    145.885,
+    0.494
+   ],
+   "target": [
+    267.738,
+    191.587,
+    -121.841
+   ],
+   "fov_deg": 52.602,
+   "aspect": 1.5
+  }
+ },
+ "cover": {
+  "url": "static/scene/modern/cover.webp",
+  "preset": "Overview",
+  "bytes": 181494,
+  "background": "#000000"
+ }
+}

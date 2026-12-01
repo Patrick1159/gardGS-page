@@ -1,0 +1,200 @@
+{
+ "scene": "Residence (GauU-Scene)",
+ "num_gaussians": 985477,
+ "frame": "metres, z-up, origin at scene centre (x, y)",
+ "up": [
+  0,
+  0,
+  1
+ ],
+ "frame_note": "World frame of the GauU-Scene evaluation cameras (identity model transform) translated by -frame_origin_world (no rotation, no scale). Splats (.spz) and meshes (.glb) store this frame as is; load both without any rotation and set camera.up to \"up\".",
+ "frame_origin_world": [
+  405.0,
+  -224.0,
+  0.0
+ ],
+ "bounds": {
+  "min": [
+   -728.31,
+   -623.97,
+   -193.69
+  ],
+  "max": [
+   721.46,
+   629.54,
+   -14.1
+  ]
+ },
+ "default_variant": "w",
+ "default_count": "main",
+ "variants": {
+  "w": {
+   "label": "w/ captured images",
+   "rgb": {
+    "url": "static/scene/residence/ours_w_rgb.spz",
+    "bytes": 17898769
+   },
+   "mesh": {
+    "url": "static/scene/residence/ours_w_mesh.glb",
+    "bytes": 6254508,
+    "triangles": 2000000,
+    "compression": "KHR_draco_mesh_compression"
+   },
+   "metrics": {
+    "F1": "0.384",
+    "AbsRel": "0.0420",
+    "δ1.05": "0.767",
+    "PSNR": "18.65",
+    "#GS": "985K",
+    "Size": "55.3 MB",
+    "FPS": 99,
+    "GPU·h": "0.40"
+   },
+   "counts": [
+    {
+     "id": "main",
+     "num_gaussians": 985477,
+     "label": "0.99M",
+     "rgb": {
+      "url": "static/scene/residence/ours_w_rgb.spz",
+      "bytes": 17898769
+     },
+     "mesh": {
+      "url": "static/scene/residence/ours_w_mesh.glb",
+      "bytes": 6254508,
+      "triangles": 2000000,
+      "compression": "KHR_draco_mesh_compression"
+     }
+    }
+   ]
+  },
+  "wo": {
+   "label": "w/o captured images",
+   "rgb": {
+    "url": "static/scene/residence/ours_wo_rgb.spz",
+    "bytes": 17557592
+   },
+   "mesh": {
+    "url": "static/scene/residence/ours_wo_mesh.glb",
+    "bytes": 6386088,
+    "triangles": 1999999,
+    "compression": "KHR_draco_mesh_compression"
+   },
+   "metrics": {
+    "F1": "0.430",
+    "AbsRel": "0.0331",
+    "δ1.05": "0.814",
+    "PSNR": "15.30",
+    "#GS": "985K",
+    "Size": "55.3 MB",
+    "FPS": 149,
+    "GPU·h": "0.31"
+   },
+   "counts": [
+    {
+     "id": "main",
+     "num_gaussians": 985477,
+     "label": "0.99M",
+     "rgb": {
+      "url": "static/scene/residence/ours_wo_rgb.spz",
+      "bytes": 17557592
+     },
+     "mesh": {
+      "url": "static/scene/residence/ours_wo_mesh.glb",
+      "bytes": 6386088,
+      "triangles": 1999999,
+      "compression": "KHR_draco_mesh_compression"
+     }
+    }
+   ]
+  }
+ },
+ "metrics_label": "Supp. table",
+ "metrics_count": "main",
+ "metrics_source": "Per-scene table of the supplementary material (GauU-Scene, Residence), rows \"Ours, w/ captured images\" and \"Ours, w/o captured images\"",
+ "mesh_source": {
+  "w": "/home/puyuan/work/gauu_v2/LFLS/mesh/ours_gt_mesh_post.ply",
+  "wo": "/home/puyuan/work/gauu_v2/LFLS/mesh/ours_off_mesh_post.ply"
+ },
+ "presets": [
+  {
+   "name": "Overview",
+   "position": [
+    434.6,
+    -752.0,
+    395.7
+   ],
+   "target": [
+    35.2,
+    -60.1,
+    -153.7
+   ],
+   "fov_deg": 50
+  },
+  {
+   "name": "Close-up",
+   "position": [
+    -296.4,
+    11.8,
+    3.8
+   ],
+   "target": [
+    -399.7,
+    -25.8,
+    -87.4
+   ],
+   "fov_deg": 55
+  },
+  {
+   "name": "Close-up 2",
+   "position": [
+    -256.1,
+    -59.1,
+    -0.2
+   ],
+   "target": [
+    -359.5,
+    -96.8,
+    -89.4
+   ],
+   "fov_deg": 55
+  },
+  {
+   "name": "Paper view",
+   "view": "DJI_20240223163121_0015_Zenmuse-L1-mission",
+   "position": [
+    -352.928,
+    5.9,
+    0.399
+   ],
+   "target": [
+    -225.717,
+    71.768,
+    -143.991
+   ],
+   "fov_deg": 52.592
+  }
+ ],
+ "eval_views": {
+  "DJI_20240223163121_0015_Zenmuse-L1-mission": {
+   "position": [
+    -352.928,
+    5.9,
+    0.399
+   ],
+   "target": [
+    -225.717,
+    71.768,
+    -143.991
+   ],
+   "fov_deg": 52.592,
+   "aspect": 1.5
+  }
+ },
+ "cover": {
+  "url": "static/scene/residence/cover.webp",
+  "preset": "Overview",
+  "bytes": 183484,
+  "background": "#000000"
+ }
+}

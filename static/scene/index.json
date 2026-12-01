@@ -1,0 +1,29 @@
+{
+ "default": "aerial",
+ "scenes": [
+  {
+   "id": "aerial",
+   "label": "MatrixCity Aerial",
+   "group": "MatrixCity",
+   "manifest": "static/scene/scene.json"
+  },
+  {
+   "id": "residence",
+   "label": "Residence",
+   "group": "GauU-Scene",
+   "manifest": "static/scene/residence/scene.json"
+  },
+  {
+   "id": "russian",
+   "label": "Russian Building",
+   "group": "GauU-Scene",
+   "manifest": "static/scene/russian/scene.json"
+  },
+  {
+   "id": "modern",
+   "label": "Modern Building",
+   "group": "GauU-Scene",
+   "manifest": "static/scene/modern/scene.json"
+  }
+ ]
+}

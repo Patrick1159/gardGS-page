@@ -1,0 +1,190 @@
+{
+ "methods": {
+  "cgv2": "CityGaussianV2",
+  "pup": "PUP 3D-GS†",
+  "nanogs": "NanoGS",
+  "ours_wo": "GARD-GS (w/o captured images)",
+  "ours_w": "GARD-GS (w/ captured images)"
+ },
+ "comparison_captions": {
+  "depth": "Per-pixel relative error of the expected depth, from white to red (capped at 15%, 5% marked); light gray pixels have no ground truth. CityGaussianV2 and PUP 3D-GS† leave the ground-truth surfaces, whereas GARD-GS, without or with captured images, stays on them."
+ },
+ "comparisons": [
+  {
+   "id": "aerial_0039",
+   "dataset": "MatrixCity",
+   "scene": "MatrixCity Aerial",
+   "view": "block_2_test__0039",
+   "source": "paper",
+   "size": [
+    1600,
+    900
+   ],
+   "err": {
+    "cgv2": "static/images/qual/aerial_0039/err_cgv2.webp",
+    "pup": "static/images/qual/aerial_0039/err_pup.webp",
+    "nanogs": "static/images/qual/aerial_0039/err_nanogs.webp",
+    "ours_wo": "static/images/qual/aerial_0039/err_ours_wo.webp",
+    "ours_w": "static/images/qual/aerial_0039/err_ours_w.webp"
+   },
+   "absrel": {
+    "cgv2": 0.0766,
+    "pup": 0.079,
+    "nanogs": 0.0144,
+    "ours_wo": 0.0075,
+    "ours_w": 0.0075
+   },
+   "photo": "static/images/qual/aerial_0039/photo.webp"
+  },
+  {
+   "id": "residence_0015",
+   "dataset": "GauU-Scene",
+   "scene": "Residence",
+   "view": "DJI_20240223163121_0015_Zenmuse-L1-mission",
+   "source": "paper",
+   "size": [
+    1368,
+    912
+   ],
+   "err": {
+    "cgv2": "static/images/qual/residence_0015/err_cgv2.webp",
+    "pup": "static/images/qual/residence_0015/err_pup.webp",
+    "nanogs": "static/images/qual/residence_0015/err_nanogs.webp",
+    "ours_wo": "static/images/qual/residence_0015/err_ours_wo.webp",
+    "ours_w": "static/images/qual/residence_0015/err_ours_w.webp"
+   },
+   "absrel": {
+    "cgv2": 0.0483,
+    "pup": 0.1153,
+    "nanogs": 0.0173,
+    "ours_wo": 0.0163,
+    "ours_w": 0.0223
+   },
+   "photo": "static/images/qual/residence_0015/photo.webp"
+  },
+  {
+   "id": "russian_0090",
+   "dataset": "GauU-Scene",
+   "scene": "Russian Building",
+   "view": "DJI_20231119115249_0090_Zenmuse-L1-mission",
+   "source": "paper",
+   "size": [
+    1368,
+    912
+   ],
+   "err": {
+    "cgv2": "static/images/qual/russian_0090/err_cgv2.webp",
+    "pup": "static/images/qual/russian_0090/err_pup.webp",
+    "nanogs": "static/images/qual/russian_0090/err_nanogs.webp",
+    "ours_wo": "static/images/qual/russian_0090/err_ours_wo.webp",
+    "ours_w": "static/images/qual/russian_0090/err_ours_w.webp"
+   },
+   "absrel": {
+    "cgv2": 0.0246,
+    "pup": 0.0697,
+    "nanogs": 0.0088,
+    "ours_wo": 0.0092,
+    "ours_w": 0.0149
+   },
+   "photo": "static/images/qual/russian_0090/photo.webp"
+  },
+  {
+   "id": "modern_0061",
+   "dataset": "GauU-Scene",
+   "scene": "Modern Building",
+   "view": "DJI_20231219114717_0061_Zenmuse-L1-mission",
+   "source": "paper",
+   "size": [
+    1368,
+    912
+   ],
+   "err": {
+    "cgv2": "static/images/qual/modern_0061/err_cgv2.webp",
+    "pup": "static/images/qual/modern_0061/err_pup.webp",
+    "nanogs": "static/images/qual/modern_0061/err_nanogs.webp",
+    "ours_wo": "static/images/qual/modern_0061/err_ours_wo.webp",
+    "ours_w": "static/images/qual/modern_0061/err_ours_w.webp"
+   },
+   "absrel": {
+    "cgv2": 0.0443,
+    "pup": 0.0748,
+    "nanogs": 0.0133,
+    "ours_wo": 0.0126,
+    "ours_w": 0.0203
+   },
+   "photo": "static/images/qual/modern_0061/photo.webp"
+  },
+  {
+   "id": "aerial_0056",
+   "dataset": "MatrixCity",
+   "scene": "MatrixCity Aerial",
+   "view": "block_1_test__0056",
+   "source": "supplementary",
+   "size": [
+    1600,
+    900
+   ],
+   "err": {
+    "cgv2": "static/images/qual/aerial_0056/err_cgv2.webp",
+    "pup": "static/images/qual/aerial_0056/err_pup.webp",
+    "nanogs": "static/images/qual/aerial_0056/err_nanogs.webp",
+    "ours_wo": "static/images/qual/aerial_0056/err_ours_wo.webp",
+    "ours_w": "static/images/qual/aerial_0056/err_ours_w.webp"
+   },
+   "absrel": {
+    "cgv2": 0.0746,
+    "pup": 0.1066,
+    "nanogs": 0.0207,
+    "ours_wo": 0.0197,
+    "ours_w": 0.0078
+   },
+   "photo": "static/images/qual/aerial_0056/photo.webp"
+  }
+ ],
+ "absrel_note": "AbsRel of the expected depth at this view (evaluation resolution).",
+ "error_colorbar": {
+  "url": "static/images/qual/colorbar.webp",
+  "cap_percent": 15,
+  "mark_percent": 5,
+  "label": "relative depth error",
+  "stops": [
+   "#ffffff",
+   "#f7b48a",
+   "#e8603f",
+   "#c23b35",
+   "#6b1418"
+  ],
+  "no_gt_color": "#dadde1",
+  "no_gt_label": "no ground truth",
+  "no_surface_color": "#7fd0c9",
+  "no_surface_label": "no surface"
+ },
+ "figures": {
+  "teaser": {
+   "url": "static/images/figures/teaser.webp",
+   "caption": "GARD-GS turns a city-scale point cloud (inset, 88.2M points) into a 3DGS model whose depth follows the measured surface. Left: MatrixCity Aerial rendered by CityGaussianV2 (3.83M Gaussians) and by GARD-GS with captured images (0.66M), each test camera colored by its depth AbsRel. Right: relative depth error at one test view; GARD-GS has the lower AbsRel on all 163 test views."
+  },
+  "overview": {
+   "url": "static/images/figures/overview.webp",
+   "caption": "GARD-GS turns a dense point cloud into a lightweight 3DGS model through training-free conversion, progressive merging and appearance distillation; captured images are optional. Close-ups show the depth error against ground truth (capped at 15%, 5% marked). At 0.66M Gaussians, the final model has a lower AbsRel than the 66.2M converted model (0.024): 0.020 without and 0.010 with captured images."
+  },
+  "main_table": {
+   "url": "static/images/figures/main_table.webp",
+   "caption": "Geometry and rendering quality on MatrixCity Aerial and GauU-Scene (three-scene mean). #GS: number of Gaussians. FPS: RGB rendering at evaluation resolution. †: scored in spatial tiles. ‡: reported by CityGaussianV2 on A100 GPUs."
+  }
+ },
+ "videos": [
+  {
+   "url": "static/videos/aerial.mp4",
+   "poster": "static/videos/aerial.webp",
+   "title": "MatrixCity Aerial",
+   "caption": "The captured training and test views, ordered along one continuous camera path. Left: PUP 3D-GS†; right: GARD-GS with captured images, at the same number of Gaussians. Top: rendering; bottom: per-pixel relative error of the expected depth."
+  },
+  {
+   "url": "static/videos/russian.mp4",
+   "poster": "static/videos/russian.webp",
+   "title": "GauU-Scene, Russian Building",
+   "caption": "The captured training and test views in capture order. Left: PUP 3D-GS†; right: GARD-GS with captured images, at the same number of Gaussians. Top: rendering; bottom: per-pixel relative error of the expected depth."
+  }
+ ]
+}

@@ -1,0 +1,437 @@
+{
+ "scene": "MatrixCity Aerial",
+ "num_gaussians": 661757,
+ "frame": "metres, z-up, origin at scene centre",
+ "up": [
+  0,
+  0,
+  1
+ ],
+ "frame_note": "MatrixCity world frame of the evaluation cameras translated by -frame_origin_world (no rotation, no scale). Splats (.spz) and meshes (.glb) store this frame as is; load both without any rotation and set camera.up to \"up\".",
+ "frame_origin_world": [
+  -469.0,
+  -245.0,
+  0.0
+ ],
+ "bounds": {
+  "min": [
+   -547.87,
+   -488.52,
+   -3.59
+  ],
+  "max": [
+   585.55,
+   490.35,
+   129.75
+  ]
+ },
+ "default_variant": "w",
+ "variants": {
+  "w": {
+   "label": "w/ captured images",
+   "rgb": {
+    "url": "static/scene/ours_w_rgb.spz",
+    "bytes": 11761082
+   },
+   "error": {
+    "url": "static/scene/ours_w_err.spz",
+    "bytes": 10984426
+   },
+   "mesh": {
+    "url": "static/scene/ours_w_mesh.glb",
+    "bytes": 5475492,
+    "triangles": 2000000,
+    "compression": "KHR_draco_mesh_compression"
+   },
+   "metrics": {
+    "F1": 0.757,
+    "AbsRel": 0.0098,
+    "δ1.05": 0.968,
+    "PSNR": 25.28,
+    "#GS": "0.66M",
+    "Size": "37.2 MB",
+    "FPS": 652,
+    "GPU·h": 0.17
+   },
+   "counts": [
+    {
+     "id": "N4",
+     "num_gaussians": 165439,
+     "label": "0.17M",
+     "rgb": {
+      "url": "static/scene/ours_w_N4_rgb.spz",
+      "bytes": 2977617
+     },
+     "mesh": {
+      "url": "static/scene/ours_w_N4_mesh.glb",
+      "bytes": 5796924,
+      "triangles": 2000000,
+      "compression": "KHR_draco_mesh_compression"
+     }
+    },
+    {
+     "id": "N2",
+     "num_gaussians": 330878,
+     "label": "0.33M",
+     "rgb": {
+      "url": "static/scene/ours_w_N2_rgb.spz",
+      "bytes": 5913751
+     },
+     "mesh": {
+      "url": "static/scene/ours_w_N2_mesh.glb",
+      "bytes": 5640448,
+      "triangles": 2000000,
+      "compression": "KHR_draco_mesh_compression"
+     }
+    },
+    {
+     "id": "1N",
+     "num_gaussians": 661757,
+     "label": "0.66M",
+     "rgb": {
+      "url": "static/scene/ours_w_rgb.spz",
+      "bytes": 11761082
+     },
+     "mesh": {
+      "url": "static/scene/ours_w_mesh.glb",
+      "bytes": 5475492,
+      "triangles": 2000000,
+      "compression": "KHR_draco_mesh_compression"
+     }
+    },
+    {
+     "id": "2N",
+     "num_gaussians": 1323514,
+     "label": "1.32M",
+     "rgb": {
+      "url": "static/scene/ours_w_2N_rgb.spz",
+      "bytes": 23370566
+     },
+     "mesh": {
+      "url": "static/scene/ours_w_2N_mesh.glb",
+      "bytes": 5377036,
+      "triangles": 2000000,
+      "compression": "KHR_draco_mesh_compression"
+     }
+    },
+    {
+     "id": "4N",
+     "num_gaussians": 2647028,
+     "label": "2.65M",
+     "rgb": {
+      "url": "static/scene/ours_w_4N_rgb.spz",
+      "bytes": 46366092
+     },
+     "mesh": {
+      "url": "static/scene/ours_w_4N_mesh.glb",
+      "bytes": 5329268,
+      "triangles": 2000000,
+      "compression": "KHR_draco_mesh_compression"
+     }
+    }
+   ]
+  },
+  "wo": {
+   "label": "w/o captured images",
+   "rgb": {
+    "url": "static/scene/ours_wo_rgb.spz",
+    "bytes": 11660587
+   },
+   "error": {
+    "url": "static/scene/ours_wo_err.spz",
+    "bytes": 10909374
+   },
+   "mesh": {
+    "url": "static/scene/ours_wo_mesh.glb",
+    "bytes": 5609848,
+    "triangles": 1999999,
+    "compression": "KHR_draco_mesh_compression"
+   },
+   "metrics": {
+    "F1": 0.777,
+    "AbsRel": 0.0198,
+    "δ1.05": 0.944,
+    "PSNR": 21.36,
+    "#GS": "0.66M",
+    "Size": "37.2 MB",
+    "FPS": 833,
+    "GPU·h": 0.14
+   },
+   "counts": [
+    {
+     "id": "N4",
+     "num_gaussians": 165439,
+     "label": "0.17M",
+     "rgb": {
+      "url": "static/scene/ours_wo_N4_rgb.spz",
+      "bytes": 2956989
+     },
+     "mesh": {
+      "url": "static/scene/ours_wo_N4_mesh.glb",
+      "bytes": 5806092,
+      "triangles": 1999999,
+      "compression": "KHR_draco_mesh_compression"
+     }
+    },
+    {
+     "id": "N2",
+     "num_gaussians": 330878,
+     "label": "0.33M",
+     "rgb": {
+      "url": "static/scene/ours_wo_N2_rgb.spz",
+      "bytes": 5870718
+     },
+     "mesh": {
+      "url": "static/scene/ours_wo_N2_mesh.glb",
+      "bytes": 5711320,
+      "triangles": 2000000,
+      "compression": "KHR_draco_mesh_compression"
+     }
+    },
+    {
+     "id": "1N",
+     "num_gaussians": 661757,
+     "label": "0.66M",
+     "rgb": {
+      "url": "static/scene/ours_wo_rgb.spz",
+      "bytes": 11660587
+     },
+     "mesh": {
+      "url": "static/scene/ours_wo_mesh.glb",
+      "bytes": 5609848,
+      "triangles": 1999999,
+      "compression": "KHR_draco_mesh_compression"
+     }
+    },
+    {
+     "id": "2N",
+     "num_gaussians": 1323514,
+     "label": "1.32M",
+     "rgb": {
+      "url": "static/scene/ours_wo_2N_rgb.spz",
+      "bytes": 23128988
+     },
+     "mesh": {
+      "url": "static/scene/ours_wo_2N_mesh.glb",
+      "bytes": 5604696,
+      "triangles": 2000000,
+      "compression": "KHR_draco_mesh_compression"
+     }
+    },
+    {
+     "id": "4N",
+     "num_gaussians": 2647028,
+     "label": "2.65M",
+     "rgb": {
+      "url": "static/scene/ours_wo_4N_rgb.spz",
+      "bytes": 45724625
+     },
+     "mesh": {
+      "url": "static/scene/ours_wo_4N_mesh.glb",
+      "bytes": 5678580,
+      "triangles": 1999999,
+      "compression": "KHR_draco_mesh_compression"
+     }
+    }
+   ]
+  }
+ },
+ "metrics_source": "Table 1 of the paper, MatrixCity Aerial, rows \"Ours, w/ captured images\" and \"Ours, w/o captured images\"",
+ "error_colormap": {
+  "unit": "m",
+  "cap": 1.0,
+  "stops": [
+   [
+    0.0,
+    "#ffffff"
+   ],
+   [
+    0.25,
+    "#F7B48A"
+   ],
+   [
+    0.5,
+    "#E8603F"
+   ],
+   [
+    0.75,
+    "#C23B35"
+   ],
+   [
+    1.0,
+    "#6B1418"
+   ]
+  ],
+  "stops_position": "fraction of cap; linear between stops; values >= cap take the last colour",
+  "quantity": "distance from each Gaussian centre to the nearest point of the MatrixCity ground-truth point cloud"
+ },
+ "presets": [
+  {
+   "name": "Overview",
+   "position": [
+    -200.0,
+    -560.0,
+    380.0
+   ],
+   "target": [
+    40.0,
+    0.0,
+    0.0
+   ],
+   "fov_deg": 50
+  },
+  {
+   "name": "Street level",
+   "position": [
+    -99.0,
+    108.0,
+    30.0
+   ],
+   "target": [
+    100.0,
+    -7.0,
+    0.0
+   ],
+   "fov_deg": 60
+  },
+  {
+   "name": "Façade close-up",
+   "position": [
+    20.0,
+    180.0,
+    60.0
+   ],
+   "target": [
+    20.0,
+    270.0,
+    50.0
+   ],
+   "fov_deg": 50
+  },
+  {
+   "name": "Fig. 4 view",
+   "view": "block_2_test__0039",
+   "position": [
+    173.0,
+    -335.0,
+    150.0
+   ],
+   "target": [
+    182.731,
+    -223.771,
+    34.379
+   ],
+   "fov_deg": 26.231
+  },
+  {
+   "name": "Test view",
+   "view": "block_1_test__0025",
+   "position": [
+    -351.0,
+    155.0,
+    150.0
+   ],
+   "target": [
+    -343.228,
+    243.832,
+    1.593
+   ],
+   "fov_deg": 26.231
+  }
+ ],
+ "eval_views": {
+  "block_1_test__0025": {
+   "position": [
+    -351.0,
+    155.0,
+    150.0
+   ],
+   "target": [
+    -343.228,
+    243.832,
+    1.593
+   ],
+   "fov_deg": 26.231,
+   "aspect": 1.7777777777777777
+  },
+  "block_1_test__0048": {
+   "position": [
+    -221.0,
+    195.0,
+    150.0
+   ],
+   "target": [
+    -278.372,
+    263.374,
+    35.758
+   ],
+   "fov_deg": 26.231,
+   "aspect": 1.7777777777777777
+  },
+  "block_1_test__0056": {
+   "position": [
+    -177.667,
+    195.0,
+    150.0
+   ],
+   "target": [
+    -267.813,
+    253.542,
+    30.623
+   ],
+   "fov_deg": 26.231,
+   "aspect": 1.7777777777777777
+  },
+  "block_2_test__0044": {
+   "position": [
+    215.0,
+    -335.0,
+    150.0
+   ],
+   "target": [
+    339.032,
+    -299.434,
+    1.568
+   ],
+   "fov_deg": 26.231,
+   "aspect": 1.7777777777777777
+  },
+  "block_2_test__0039": {
+   "position": [
+    173.0,
+    -335.0,
+    150.0
+   ],
+   "target": [
+    182.731,
+    -223.771,
+    34.379
+   ],
+   "fov_deg": 26.231,
+   "aspect": 1.7777777777777777
+  },
+  "block_1_test__0143": {
+   "position": [
+    255.667,
+    -85.0,
+    150.0
+   ],
+   "target": [
+    193.107,
+    -122.589,
+    28.535
+   ],
+   "fov_deg": 26.231,
+   "aspect": 1.7777777777777777
+  }
+ },
+ "cover": {
+  "url": "static/scene/cover.webp",
+  "preset": "Overview",
+  "bytes": 152884,
+  "background": "#000000"
+ },
+ "default_count": "4N",
+ "metrics_label": "Main table",
+ "metrics_count": "1N"
+}

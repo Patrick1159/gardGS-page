@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GARD-GS: Geometry-Guided Anchor-Regularized Distillation from Point Clouds to Gaussian Splatting</title>
+  <meta name="description" content="GARD-GS converts a dense laser-scan point cloud into a lightweight 3D Gaussian Splatting model without training, keeping the measured geometry.">
+  <meta property="og:title" content="GARD-GS: from Point Clouds to Gaussian Splatting">
+  <meta property="og:description" content="Training-free conversion of dense point clouds into lightweight 3DGS models with accurate geometry. Explore the model in your browser.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='13' ry='7' transform='rotate(-30 16 16)' fill='%232f6fc6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./static/js/vendor/three-0.180.0/build/three.module.min.js",
+      "three/addons/": "./static/js/vendor/three-0.180.0/examples/jsm/",
+      "@sparkjsdev/spark": "./static/js/vendor/spark-2.4.0/spark.module.min.js"
+    }
+  }
+  </script>
+  <script type="module" src="static/js/main.js"></script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Point cloud &rarr; 3D Gaussian Splatting</p>
+    <h1 class="title"><span class="brand">GARD-GS</span></h1>
+    <p class="subtitle">Geometry-Guided Anchor-Regularized Distillation<br class="br-wide"> from Point Clouds to Gaussian Splatting</p>
+
+    <!-- ===== EDIT HERE: authors, affiliations and links (placeholders until the arXiv version is public) ===== -->
+    <p class="authors"><span>Puyuan Zhang<sup>1</sup></span> <span>Jianming Huang<sup>2</sup></span> <span>Wenkai Ye<sup>2</sup></span> <span>Wei Dong<sup>1</sup></span></p>
+    <p class="affils"><span><sup>1</sup>Shanghai Jiao Tong University</span> <span><sup>2</sup>Jishu Technology Co., Ltd.</span></p>
+    <nav class="links" aria-label="Paper links">
+      <a class="btn is-disabled" aria-disabled="true" title="arXiv (coming soon)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6M9 13h8M9 17h8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>Paper</span><small>arXiv (coming soon)</small>
+      </a>
+      <a class="btn is-disabled" aria-disabled="true" title="Supplementary material (coming soon)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z M4 9h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span>Supplementary</span><small>coming soon</small>
+      </a>
+      <!-- Code: remove `hidden` and set href once the repository is public. -->
+      <a class="btn" href="#" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Code</span>
+      </a>
+      <a class="btn is-primary" href="#viewer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z M12 12l9-5M12 12v10M12 12L3 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span>Interactive viewer</span>
+      </a>
+      <a class="btn" href="#videos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>
+        <span>Video</span>
+      </a>
+    </nav>
+    <!-- ===== end of EDIT block ===== -->
+  </div>
+</header>
+
+<main>
+
+  <section class="section wide" id="teaser">
+    <figure class="figure">
+      <img id="fig-teaser" alt="Depth error of CityGaussianV2 and GARD-GS on MatrixCity Aerial, per test camera and at one test view." decoding="async">
+      <figcaption id="fig-teaser-cap"></figcaption>
+    </figure>
+  </section>
+
+  <section class="section" id="abstract">
+    <p class="tldr"><strong>TL;DR</strong> GARD-GS converts a dense laser-scan point cloud into a 3DGS model without training, simplifies it over many rounds and distills it once, so the lightweight model keeps the measured geometry.</p>
+
+    <dl class="keyfacts" aria-label="Key results from the paper">
+      <div><dt>4.5&times;</dt><dd>lower depth error than CityGaussianV2 on MatrixCity</dd></div>
+      <div><dt>5.8&times;</dt><dd>fewer Gaussians than CityGaussianV2 on MatrixCity</dd></div>
+      <div><dt>1&thinsp;%</dt><dd>of the converted Gaussians kept by training-free merging</dd></div>
+      <div><dt>&lt;&thinsp;&frac12;</dt><dd>the depth error of CityGaussianV2, without any captured image</dd></div>
+    </dl>
+
+    <h2>Abstract</h2>
+    <p class="abstract">
+      Laser scanning captures city-scale scenes as dense point clouds with centimeter-level accuracy, yet the visual quality of these point clouds rarely matches it.
+      3D Gaussian Splatting (3DGS) renders in real time with high visual quality but fails to recover accurate geometry, learning it from images through a photometric loss alone.
+      Existing methods use downsampled point clouds only to initialize or supervise this learning.
+      This leaves much of the full density and accuracy unused.
+      In this paper, we present GARD-GS, a method that converts a dense point cloud into a 3DGS model without training or per-scene optimization: each point receives a Gaussian whose covariance comes from the local neighborhood, so the model keeps the measured geometry.
+      Since a single city block already yields 6.6&thinsp;&times;&thinsp;10<sup>7</sup> Gaussians, GARD-GS simplifies first and optimizes once: merging over many rounds, without any training, reduces the number of Gaussians to 1%.
+      A single distillation then recovers the appearance from captured images or, without them, from renderings of the converted 3DGS model, taken at the camera poses of the data or, without poses, at views generated from the point cloud.
+      The simplified model keeps this geometry: without any captured image, it has less than half the depth error of CityGaussianV2 on both benchmarks and, with captured images, a 4.5&times; lower depth error on MatrixCity with 5.8&times; fewer Gaussians.
+    </p>
+  </section>
+
+  <section class="section wide" id="viewer">
+    <div class="section-head">
+      <h2>Explore the model in your browser</h2>
+      <p class="lede">GARD-GS models of MatrixCity Aerial and GauU-Scene, rendered live on your GPU. Pick a scene, then switch between the rendering<span data-error-only>, a per-Gaussian geometry error</span> and the extracted mesh without moving the camera.</p>
+    </div>
+
+    <div class="viewer" id="viewer-root">
+      <div class="viewer-stage" id="viewer-stage">
+        <img class="viewer-cover" id="viewer-cover" alt="Overview of the GARD-GS model" decoding="async">
+        <canvas id="viewer-canvas" tabindex="0" aria-label="Interactive 3D view. Drag to orbit, right-drag to pan, scroll to zoom, W A S D Q E to fly." hidden></canvas>
+
+        <div class="viewer-gate" id="viewer-gate">
+          <button class="gate-btn" id="viewer-load" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+            <span>Load interactive scene</span>
+            <small id="viewer-load-size">reading manifest&hellip;</small>
+          </button>
+          <p class="gate-note">Nothing is downloaded until you click. Needs WebGL2.</p>
+        </div>
+
+        <div class="hud" id="viewer-hud" hidden>
+          <div><span class="hud-k">Gaussians</span><span class="hud-v" id="hud-gs">&ndash;</span></div>
+          <div><span class="hud-k">Downloaded</span><span class="hud-v" id="hud-mb">&ndash;</span></div>
+          <div><span class="hud-k">FPS</span><span class="hud-v" id="hud-fps">&ndash;</span></div>
+        </div>
+        <div class="legend" id="viewer-legend" hidden>
+          <div class="legend-bar" id="legend-bar"></div>
+          <div class="legend-ticks"><span id="legend-lo">0 m</span><span id="legend-hi">&ge; 1 m</span></div>
+          <div class="legend-cap">centre-to-ground-truth distance</div>
+        </div>
+        <button class="icon-btn fs-btn" id="viewer-fs" type="button" title="Fullscreen" aria-label="Fullscreen" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <div class="hint" id="viewer-hint" hidden>
+          <span><kbd>drag</kbd> orbit</span><span><kbd>right-drag</kbd> pan</span><span><kbd>scroll</kbd> zoom</span><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>Q</kbd><kbd>E</kbd> fly</span>
+        </div>
+        <div class="progress" id="viewer-progress" hidden>
+          <div class="progress-bar"><i id="viewer-progress-fill"></i></div>
+          <span id="viewer-progress-text"></span>
+        </div>
+        <div class="viewer-msg" id="viewer-msg" hidden></div>
+      </div>
+
+      <div class="viewer-controls">
+        <div class="ctl ctl-scene">
+          <span class="ctl-label">Scene</span>
+          <div class="seg" role="group" aria-label="Scene" id="ctl-scene"></div>
+        </div>
+        <div class="ctl">
+          <span class="ctl-label">Model</span>
+          <div class="seg" role="group" aria-label="Model variant" id="ctl-variant"></div>
+        </div>
+        <div class="ctl">
+          <span class="ctl-label">Gaussians</span>
+          <div class="seg seg-count" role="group" aria-label="Number of Gaussians" id="ctl-count"></div>
+        </div>
+        <div class="ctl">
+          <span class="ctl-label">Display</span>
+          <div class="seg" role="group" aria-label="Display mode" id="ctl-mode">
+            <button type="button" data-mode="rgb">RGB</button>
+            <button type="button" data-mode="error">Error</button>
+            <button type="button" data-mode="mesh">Mesh</button>
+          </div>
+        </div>
+        <div class="ctl ctl-metrics" id="viewer-metrics" hidden></div>
+        <div class="ctl ctl-views">
+          <span class="ctl-label">Views</span>
+          <div class="chips" role="group" aria-label="Preset views" id="ctl-presets"></div>
+        </div>
+      </div>
+      <p class="viewer-note" id="viewer-note"><span data-error-only><b>Error</b> colours each Gaussian by the distance from its centre to the MatrixCity ground-truth point cloud. This is a per-Gaussian distance, not the per-pixel depth error reported in the paper. </span><b>Mesh</b> is the surface extracted from the same model for the mesh F1 of the paper. <span id="note-sizes">Pick a model size; larger models render finer texture. 0.66M is the model in the main table.</span><span id="note-single" hidden>This is the model of the per-scene table in the supplementary material.</span></p>
+    </div>
+  </section>
+
+  <section class="section" id="method">
+    <h2>Method</h2>
+  </section>
+  <section class="section wide">
+    <figure class="figure">
+      <img id="fig-overview" alt="Overview of GARD-GS: conversion, merging over many rounds, and distillation." loading="lazy" decoding="async">
+      <figcaption id="fig-overview-cap"></figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-n">1</span><h3>Convert</h3><p>Each point receives a Gaussian whose covariance comes from the local neighborhood, so the model keeps the measured geometry. No training, no per-scene optimization.</p></li>
+      <li><span class="step-n">2</span><h3>Simplify</h3><p>Merging over many rounds, without any training, reduces the number of Gaussians to 1%. Only compact groups merge, so every merged Gaussian stays on the surface.</p></li>
+      <li><span class="step-n">3</span><h3>Distill once</h3><p>A single distillation recovers the appearance from captured images or, without them, from renderings of the converted model.</p></li>
+    </ol>
+  </section>
+
+  <section class="section wide" id="geometry">
+    <div class="section-head">
+      <h2>Geometry: depth error</h2>
+      <p class="lede">Per-pixel relative error of the expected depth, white to red (capped at 15%, 5% marked); light gray pixels have no ground truth. Drag the divider: baseline on the left, GARD-GS on the right.</p>
+    </div>
+    <div class="compare" data-compare="err"></div>
+  </section>
+
+  <section class="section wide" id="videos">
+    <div class="section-head">
+      <h2>Videos</h2>
+    </div>
+    <div class="videos" id="video-list"></div>
+  </section>
+
+  <section class="section wide" id="results">
+    <div class="section-head">
+      <h2>Quantitative comparison</h2>
+      <p class="lede">Geometry and rendering quality on MatrixCity Aerial and GauU-Scene (three-scene mean). #GS: number of Gaussians. FPS: RGB rendering at evaluation resolution. <sup>&dagger;</sup>Scores the Gaussians in spatial tiles, since the released code cannot hold the converted model in memory. <sup>&Dagger;</sup>Reported by CityGaussianV2 on A100 GPUs.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="results">
+        <thead>
+          <tr><th></th><th class="l">Method</th><th>F1&uarr;</th><th>AbsRel&darr;</th><th>&delta;<sub>1.05</sub>&uarr;</th><th>PSNR&uarr;</th><th>#GS</th><th>Size</th><th>FPS</th><th>GPU&middot;h</th></tr>
+        </thead>
+        <tbody>
+          <tr class="grp-start"><th rowspan="8" class="grp"><span>MatrixCity Aerial</span></th><td class="l">3DGS</td><td>0.291</td><td>0.4168</td><td>0.281</td><td>20.75</td><td>5.44M</td><td>1.28 GB</td><td>181</td><td>0.83</td></tr>
+          <tr><td class="l">CityGaussianV2</td><td>0.527</td><td>0.0438</td><td>0.706</td><td><b>27.43</b></td><td>3.83M</td><td>567 MB</td><td>27.0<sup>&Dagger;</sup></td><td>24.1<sup>&Dagger;</sup></td></tr>
+          <tr class="sep"><td class="l">NanoGS</td><td>0.617</td><td>0.0208</td><td>0.897</td><td>17.34</td><td>0.66M</td><td>37.1 MB</td><td>1111</td><td>0</td></tr>
+          <tr><td class="l">LightGaussian<sup>&dagger;</sup></td><td>0.029</td><td>0.2265</td><td>0.173</td><td>18.45</td><td>0.66M</td><td>45.0 MB</td><td>731</td><td>0.20</td></tr>
+          <tr><td class="l">PUP 3D-GS<sup>&dagger;</sup></td><td>0.466</td><td>0.0539</td><td>0.646</td><td>25.02</td><td>0.66M</td><td>45.0 MB</td><td>893</td><td>0.59</td></tr>
+          <tr class="sep ours"><td class="l">Ours, converted</td><td><u>0.775</u></td><td>0.0244</td><td>0.937</td><td>19.56</td><td>66.2M</td><td>3.71 GB</td><td>61</td><td>0.01</td></tr>
+          <tr class="ours"><td class="l">Ours, w/o captured images</td><td><b>0.777</b></td><td><u>0.0198</u></td><td><u>0.944</u></td><td>21.36</td><td>0.66M</td><td>37.2 MB</td><td>833</td><td>0.14</td></tr>
+          <tr class="ours"><td class="l">Ours, w/ captured images</td><td>0.757</td><td><b>0.0098</b></td><td><b>0.968</b></td><td><u>25.28</u></td><td>0.66M</td><td>37.2 MB</td><td>652</td><td>0.17</td></tr>
+          <tr class="grp-start"><th rowspan="7" class="grp"><span>GauU-Scene</span></th><td class="l">CityGaussianV2</td><td>0.391</td><td>0.0637</td><td>0.641</td><td>16.34</td><td>7.13M</td><td>1.06 GB</td><td>37.8<sup>&Dagger;</sup></td><td>24.1<sup>&Dagger;</sup></td></tr>
+          <tr class="sep"><td class="l">NanoGS</td><td><u>0.462</u></td><td><u>0.0265</u></td><td>0.857</td><td>14.16</td><td>0.74M</td><td>41.3 MB</td><td>240</td><td>0</td></tr>
+          <tr><td class="l">LightGaussian<sup>&dagger;</sup></td><td>0.061</td><td>0.2485</td><td>0.067</td><td>15.03</td><td>0.74M</td><td>50.1 MB</td><td>109</td><td>0.38</td></tr>
+          <tr><td class="l">PUP 3D-GS<sup>&dagger;</sup></td><td>0.222</td><td>0.0648</td><td>0.579</td><td><u>16.77</u></td><td>0.74M</td><td>50.1 MB</td><td>122</td><td>1.25</td></tr>
+          <tr class="sep ours"><td class="l">Ours, converted</td><td><b>0.540</b></td><td><b>0.0235</b></td><td><b>0.875</b></td><td>15.27</td><td>73.7M</td><td>4.13 GB</td><td>21.0</td><td>0.02</td></tr>
+          <tr class="ours"><td class="l">Ours, w/o captured images</td><td><u>0.462</u></td><td><u>0.0265</u></td><td><u>0.862</u></td><td>15.91</td><td>0.74M</td><td>41.3 MB</td><td>145</td><td>0.26</td></tr>
+          <tr class="ours"><td class="l">Ours, w/ captured images</td><td>0.383</td><td>0.0347</td><td>0.820</td><td><b>19.94</b></td><td>0.74M</td><td>41.3 MB</td><td>92</td><td>0.39</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Bold: best; underlined: second best. CPU merging on MatrixCity Aerial: 1.6&nbsp;h (ours), 1.4&nbsp;h (NanoGS).</p>
+  </section>
+
+  <section class="section" id="bibtex">
+    <div class="bib-head">
+      <h2>BibTeX</h2>
+      <button class="copy-btn" id="bib-copy" type="button">Copy</button>
+    </div>
+<pre class="bib" id="bib-text">@article{gardgs2026,
+  title   = {{GARD-GS}: Geometry-Guided Anchor-Regularized Distillation
+             from Point Clouds to Gaussian Splatting},
+  author  = {Zhang, Puyuan and Huang, Jianming and Ye, Wenkai and Dong, Wei},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
+}</pre>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Interactive viewer built with <a href="https://sparkjs.dev/">Spark</a> and <a href="https://threejs.org/">three.js</a>. Page layout follows the tradition of the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project page.</p>
+  </div>
+</footer>
+
+</body>
+</html>
